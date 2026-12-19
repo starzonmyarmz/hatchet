@@ -2,7 +2,7 @@ mod support;
 
 use std::f64::consts::PI;
 
-use hatchet::engine::{Engine, Settings, Voice};
+use hatchet::engine::{Controls, Engine, Settings, Voice};
 
 const SR: f32 = 48_000.0;
 
@@ -205,4 +205,18 @@ fn extremes_stay_finite_at_every_sample_rate() {
             assert!(out.iter().all(|v| v.is_finite() && v.abs() < 8.0), "{rate} Hz: {s:?}");
         }
     }
+}
+
+#[test]
+fn bite_tightens_and_pushes_together() {
+    let loose = Controls { bite: 0.0, ..Controls::default() }.settings();
+    let bitten = Controls { bite: 1.0, ..Controls::default() }.settings();
+    assert!(bitten.tight_hz > loose.tight_hz * 4.0);
+    assert!(bitten.push_db > loose.push_db + 10.0);
+}
+
+#[test]
+fn a_clean_boost_never_gates() {
+    assert_eq!(Controls { fuzz: 0.0, ..Controls::default() }.settings().gate, 0.0);
+    assert!(Controls { fuzz: 1.0, ..Controls::default() }.settings().gate > Settings::default().gate);
 }

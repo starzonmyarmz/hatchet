@@ -55,7 +55,7 @@ impl Plugin for Hatchet {
     }
 
     fn editor(&mut self, _executor: AsyncExecutor<Self>) -> Option<Self::Editor> {
-        let presets = presets::describe(|s| self.params.normalized(s));
+        let presets = presets::describe(|c| self.params.normalized(c));
         Some(editor::WebEditor::new(&PAGE, self.params.clone()).with_init(json!({ "presets": presets })))
     }
 

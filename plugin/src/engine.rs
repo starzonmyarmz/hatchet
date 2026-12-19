@@ -10,8 +10,65 @@ pub enum Voice {
     Muff,
 }
 
-/// The engine's values, in the units the controls show. The plugin builds
-/// them from its params once per block.
+/// The knobs, which [`Controls::settings`] maps onto the engine's values.
+/// The plugin builds them from its params once per block.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Controls {
+    pub voice: Voice,
+    /// 0 to 1: Tight and Push together, so the pedal bites harder into the
+    /// amp.
+    pub bite: f64,
+    /// 0 to 1.
+    pub octave: f64,
+    /// 0 to 1. Also closes the gate harder, since more fuzz means more hiss.
+    pub fuzz: f64,
+    /// 0 to 1, dark to bright.
+    pub tone: f64,
+    pub level_db: f64,
+    /// 0 to 1: how much of the effect is heard over the dry signal.
+    pub blend: f64,
+    /// The footswitch.
+    pub stomp: bool,
+}
+
+const BITE_LOOSE_HZ: f64 = 60.0;
+const BITE_TIGHT_HZ: f64 = 350.0;
+const BITE_PUSH_DB: f64 = 12.0;
+const GATE_PER_FUZZ: f64 = 0.45;
+
+impl Default for Controls {
+    fn default() -> Self {
+        Self {
+            voice: Voice::Saw,
+            bite: 0.5,
+            octave: 0.0,
+            fuzz: 0.65,
+            tone: 0.5,
+            level_db: 0.0,
+            blend: 1.0,
+            stomp: true,
+        }
+    }
+}
+
+impl Controls {
+    pub fn settings(&self) -> Settings {
+        Settings {
+            voice: self.voice,
+            tight_hz: lerp(BITE_LOOSE_HZ.ln(), BITE_TIGHT_HZ.ln(), self.bite).exp(),
+            push_db: BITE_PUSH_DB * self.bite,
+            octave: self.octave,
+            fuzz: self.fuzz,
+            tone: self.tone,
+            gate: GATE_PER_FUZZ * self.fuzz,
+            level_db: self.level_db,
+            blend: self.blend,
+            stomp: self.stomp,
+        }
+    }
+}
+
+/// The engine's raw values, which [`Controls`] maps the knobs onto.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Settings {
     pub voice: Voice,
@@ -36,18 +93,7 @@ pub struct Settings {
 
 impl Default for Settings {
     fn default() -> Self {
-        Self {
-            voice: Voice::Saw,
-            tight_hz: 160.0,
-            push_db: 6.0,
-            octave: 0.0,
-            fuzz: 0.65,
-            tone: 0.5,
-            gate: 0.3,
-            level_db: 0.0,
-            blend: 1.0,
-            stomp: true,
-        }
+        Controls::default().settings()
     }
 }
 
