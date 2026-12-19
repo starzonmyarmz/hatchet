@@ -12,7 +12,7 @@ use std::sync::Arc;
 
 static PAGE: editor::Page = editor::Page {
     title: "Hatchet",
-    size: (360, 220),
+    size: (640, 420),
     html: include_str!("../../ui/index.html"),
     version: match option_env!("PLUGIN_VERSION") {
         Some(version) => version,

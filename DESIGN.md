@@ -4,7 +4,7 @@ How Hatchet looks and feels. When this file and your instincts disagree, this fi
 
 ## The look in one line
 
-<!-- e.g. "A worn stompbox on a dark stage: chunky, warm, a little scuffed." -->
+A cream pedal screen-printed like a hardcore tour shirt: rough black ink, one red, and a big hand-inked hatchet.
 
 ## Principles
 
@@ -25,13 +25,15 @@ Every plugin gets its own look, but they share an approach.
 
 ## This plugin
 
-Set by the `design-kickoff` skill.
+Settled with the user; keep to it.
 
-- **Object:**
-- **Palette:**
-- **Wordmark font:**
-- **Controls:**
-- **Version placement:**
+- **Object:** a cream powder-coated pedal face, 600 × 372 in a 640 × 420 window, with chrome corner screws, black knurled knobs, a chrome footswitch and a red LED. Everything else is printed on it.
+- **Palette:** see Tokens. Black ink for everything printed, and red as the only other ink (the hatchet's edge, its splatter, the voice ring and the octave misprint). The LED is the only other red.
+- **Ink:** hand-inked screen print, like a tour shirt. **No SVG strokes**: every line is a filled shape whose width swells and thins (ticks are tapered wedges, the voice ring is two offset ellipses filled evenodd, highlights and wood grain are filled slivers). `#rough` bleeds the art's edges, `#rough-fine` the type's, and the `#worn` mask knocks out blotches and scratches. Keep the fine speckle sparse: dense, even speckle (like Rubik Distressed's built-in wear) looks fake.
+- **Wordmark font:** Rubik Black (instanced at weight 900 and subset in `ui/fonts`), with each letter of HATCHET jittered in size, tilt and baseline from a seeded wobble. Chosen over Rubik Distressed, Metal Mania, Permanent Marker and New Rocker, and after a rejected stencil-on-rusted-steel direction. Labels, the voice words and the preset tape use it too.
+- **Art:** a big hatchet, tilted 22°, on the right. It follows the params: Octave prints a second, red copy of it off register (up to 9 units down-left), Fuzz brings in the red splatter off the edge, and Stomp off fades the art to 35%.
+- **Controls:** a SAW / MUFF voice choice with a red hand-drawn ring around the chosen one; BITE, OCTAVE and FUZZ over TONE, LEVEL and BLEND as 56 px knobs with inked scales; presets on a strip of masking tape with ◂ ▸; the footswitch and LED bottom right. Values show in a small black tooltip over the knob.
+- **Version placement:** printed small under the wordmark (`V1.2.0`).
 
 ## Tokens
 
@@ -39,6 +41,15 @@ Every color, size and space comes from a token. If nothing fits, add a token her
 
 | Token | Value | Used for |
 |---|---|---|
+| `--board` | `#1b1a19` | the page behind the pedal |
+| `--coat`, `--coat-hi`, `--coat-lo` | `#ece3cf`, `#f6efdf`, `#d4c8ad` | the cream powder coat, its light and shade, and the paper showing through the ink |
+| `--ink` | `#17130f` | everything printed in black, and the value tooltip |
+| `--red` | `#b3161b` | the one red ink |
+| `--knob`, `--knob-hi` | `#1d1a18`, `#4a4540` | knob caps and knurls |
+| `--chrome-hi`, `--chrome`, `--chrome-lo` | `#fbfbf9`, `#c4c6c8`, `#6d7074` | screws and the footswitch |
+| `--led`, `--led-off` | `#ff3b30`, `#5a1a1f` | the LED |
+| `--tape` | `#e9d9a6` | the preset strip |
+| `--display` | Rubik Black | all type |
 
 ## Components
 

@@ -4,13 +4,28 @@
 <meta charset="utf-8">
 <title>Hatchet</title>
 <style>
+  @font-face {
+    font-family: "Rubik";
+    font-weight: 900;
+    src: url("data:font/woff2;base64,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") format("woff2");
+  }
+
   :root {
-    --bg: #1b1a19;
-    --panel: #262523;
-    --ink: #f2efe8;
-    --muted: #8f8b83;
-    --accent: #ff7a3d;
-    --track: #3a3835;
+    --board: #1b1a19;
+    --coat: #ece3cf;
+    --coat-hi: #f6efdf;
+    --coat-lo: #d4c8ad;
+    --ink: #17130f;
+    --red: #b3161b;
+    --knob: #1d1a18;
+    --knob-hi: #4a4540;
+    --chrome-hi: #fbfbf9;
+    --chrome: #c4c6c8;
+    --chrome-lo: #6d7074;
+    --led: #ff3b30;
+    --led-off: #5a1a1f;
+    --tape: #e9d9a6;
+    --display: "Rubik", sans-serif;
   }
 
   * { box-sizing: border-box; }
@@ -27,9 +42,7 @@
   body {
     display: grid;
     place-items: center;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: -apple-system, "Segoe UI", sans-serif;
+    background: var(--board);
   }
 
   button {
@@ -41,122 +54,341 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--red);
     outline-offset: 4px;
   }
 
-  main {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 28px;
-    padding: 28px;
-    border-radius: 16px;
-    background: var(--panel);
-    box-shadow: 0 30px 44px rgb(0 0 0 / 0.65), 0 6px 10px rgb(0 0 0 / 0.5);
+  .pedal {
+    position: relative;
+    inline-size: 600px;
+    block-size: 372px;
+    border-radius: 18px;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+      radial-gradient(ellipse 60% 50% at 80% 90%, rgb(120 90 50 / 0.18), transparent 70%),
+      radial-gradient(ellipse 40% 30% at 10% 10%, rgb(120 90 50 / 0.12), transparent 70%),
+      linear-gradient(160deg, var(--coat-hi), var(--coat) 45%, var(--coat-lo));
+    background-blend-mode: soft-light, normal, normal, normal;
+    box-shadow:
+      inset 2px 3px 0 rgb(255 255 255 / 0.5),
+      inset -3px -5px 0 rgb(0 0 0 / 0.14),
+      inset 0 0 0 1px rgb(0 0 0 / 0.2),
+      0 2px 0 #9c8f72,
+      0 30px 44px rgb(0 0 0 / 0.65),
+      0 6px 10px rgb(0 0 0 / 0.5);
   }
 
-  .version {
+  .print {
     position: absolute;
-    inset-block-end: 10px;
-    inset-inline-end: 12px;
-    margin: 0;
-    font-size: 10px;
-    letter-spacing: 0.04em;
-    color: var(--muted);
+    inset: 0;
+    pointer-events: none;
+    transition: opacity 300ms;
   }
+
+  .pedal.bypassed .art { opacity: 0.35; }
+
+  .screw {
+    position: absolute;
+    inline-size: 12px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+      linear-gradient(135deg, transparent 44%, var(--chrome-lo) 45% 55%, transparent 56%),
+      radial-gradient(circle at 35% 30%, var(--chrome-hi), var(--chrome) 55%, var(--chrome-lo));
+    box-shadow: 0 1px 1px rgb(0 0 0 / 0.4), inset 0 0 0 1px rgb(0 0 0 / 0.2);
+  }
+
+  /* ---------- knobs ---------- */
 
   .control {
-    display: grid;
-    justify-items: center;
-    gap: 8px;
-    inline-size: 72px;
-  }
-
-  .name {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  .text {
-    font-size: 12px;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
+    position: absolute;
+    translate: -50% -50%;
+    inline-size: 56px;
+    aspect-ratio: 1;
   }
 
   .knob {
-    --arc: calc(var(--turn) * 270deg);
-    position: relative;
-    inline-size: 56px;
-    aspect-ratio: 1;
+    position: absolute;
+    inset: 0;
     border-radius: 50%;
     touch-action: none;
     cursor: ns-resize;
-    background: conic-gradient(from -135deg, var(--accent) 0 var(--arc), var(--track) var(--arc) 270deg, transparent 270deg);
-    mask: radial-gradient(circle, transparent 55%, #000 56%);
-  }
+    box-shadow: 0 5px 7px rgb(0 0 0 / 0.45), 0 1px 1px rgb(0 0 0 / 0.5);
 
-  .dial {
-    position: relative;
-    inline-size: 56px;
-    aspect-ratio: 1;
+    & .skirt {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background:
+        repeating-conic-gradient(var(--knob) 0 5deg, var(--knob-hi) 5deg 6deg, var(--knob) 6deg 10deg),
+        var(--knob);
+      rotate: calc(var(--turn) * 270deg - 135deg);
+    }
+
+    & .cap {
+      position: absolute;
+      inset: 7px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 30%, var(--knob-hi), var(--knob) 60%);
+      box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.18), 0 0 0 1px rgb(0 0 0 / 0.5);
+    }
 
     & .pointer {
       position: absolute;
       inset: 0;
       rotate: calc(var(--turn) * 270deg - 135deg);
-      pointer-events: none;
 
       &::before {
         content: "";
         position: absolute;
-        inset-inline-start: calc(50% - 1px);
-        inset-block-start: 16%;
-        inline-size: 2px;
-        block-size: 26%;
-        border-radius: 1px;
-        background: var(--ink);
+        inset-inline-start: calc(50% - 2px);
+        inset-block-start: 4px;
+        inline-size: 4px;
+        block-size: 20px;
+        border-radius: 2px 2px 1px 1px;
+        background: var(--coat-hi);
       }
     }
   }
 
-  .switch {
-    inline-size: 44px;
-    block-size: 24px;
-    border-radius: 12px;
-    background: var(--track);
-    position: relative;
+  .value {
+    position: absolute;
+    inset-block-end: calc(100% + 6px);
+    inset-inline-start: 50%;
+    translate: -50% 4px;
+    padding: 3px 7px;
+    border-radius: 3px;
+    background: var(--ink);
+    color: var(--coat-hi);
+    font-family: -apple-system, "Segoe UI", sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 120ms, translate 120ms;
+  }
+
+  .control:is(:hover, :focus-within, .active) .value {
+    opacity: 1;
+    translate: -50% 0;
+  }
+
+  /* ---------- voice ---------- */
+
+  .voice {
+    position: absolute;
+    display: flex;
+    gap: 6px;
+  }
+
+  .voice button {
+    inline-size: 64px;
+    block-size: 34px;
     cursor: pointer;
-    transition: background 120ms;
+  }
 
-    &::after {
-      content: "";
-      position: absolute;
-      inset-block: 3px;
-      inset-inline-start: 3px;
-      inline-size: 18px;
-      border-radius: 50%;
-      background: var(--ink);
-      transition: translate 120ms;
+  /* ---------- presets ---------- */
+
+  .presets {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    inline-size: 176px;
+    block-size: 30px;
+    rotate: -2deg;
+    background:
+      linear-gradient(90deg, rgb(0 0 0 / 0.06), transparent 8% 92%, rgb(0 0 0 / 0.06)),
+      var(--tape);
+    clip-path: polygon(0 6%, 3% 0, 97% 4%, 100% 0, 98% 50%, 100% 96%, 96% 100%, 4% 94%, 0 100%, 2% 50%);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+    color: var(--ink);
+    font-family: var(--display);
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+
+  .preset-step {
+    inline-size: 26px;
+    block-size: 100%;
+    font-size: 11px;
+    cursor: pointer;
+  }
+
+  .preset-name {
+    flex: 1;
+    block-size: 100%;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+
+    &.custom { opacity: 0.55; }
+  }
+
+  /* ---------- footswitch ---------- */
+
+  .stomp-wrap {
+    position: absolute;
+    translate: -50% -50%;
+    inline-size: 64px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 40%, var(--chrome-lo), #3a3c3f);
+    box-shadow: inset 0 2px 3px rgb(0 0 0 / 0.6), 0 1px 0 rgb(255 255 255 / 0.5);
+  }
+
+  .stomp {
+    position: absolute;
+    inset: 9px;
+    border-radius: 50%;
+    cursor: pointer;
+    background:
+      repeating-conic-gradient(rgb(255 255 255 / 0.12) 0 4deg, transparent 4deg 8deg),
+      radial-gradient(circle at 40% 30%, var(--chrome-hi), var(--chrome) 50%, var(--chrome-lo));
+    box-shadow: 0 4px 0 #55585c, 0 6px 6px rgb(0 0 0 / 0.5);
+    transition: translate 80ms, box-shadow 80ms;
+
+    &:active {
+      translate: 0 3px;
+      box-shadow: 0 1px 0 #55585c, 0 2px 3px rgb(0 0 0 / 0.5);
     }
+  }
 
-    &[aria-checked="true"] {
-      background: var(--accent);
+  .led {
+    position: absolute;
+    translate: -50% -50%;
+    inline-size: 12px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #8a3a3f, var(--led-off));
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.5);
 
-      &::after { translate: 20px 0; }
+    &.on {
+      background: radial-gradient(circle at 40% 35%, #ffd0c8, var(--led) 45%, #b3160f);
+      box-shadow: 0 0 10px 2px rgb(255 59 48 / 0.6), inset 0 0 0 1px rgb(0 0 0 / 0.3);
     }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
   }
 </style>
 </head>
 <body>
-<main id="controls"></main>
-<p class="version" id="version"></p>
+<div class="pedal" id="pedal">
+  <svg class="print" id="print" viewBox="0 0 600 372" aria-hidden="true">
+    <defs>
+      <filter id="rough" filterUnits="userSpaceOnUse" x="0" y="0" width="600" height="372">
+        <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="5"/>
+        <feDisplacementMap in="SourceGraphic" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="rough-fine" filterUnits="userSpaceOnUse" x="0" y="0" width="600" height="372">
+        <feTurbulence type="fractalNoise" baseFrequency="0.12" numOctaves="1" seed="8"/>
+        <feDisplacementMap in="SourceGraphic" scale="1.6" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="grain" filterUnits="userSpaceOnUse" x="0" y="0" width="600" height="372">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="fine"/>
+        <feComponentTransfer in="fine" result="speck"><feFuncA type="discrete" tableValues="1 1 1 1 1 1 1 0.3"/></feComponentTransfer>
+        <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" seed="2" result="coarse"/>
+        <feComponentTransfer in="coarse" result="blotch"><feFuncA type="discrete" tableValues="1 1 1 1 1 1 0.3 0"/></feComponentTransfer>
+        <feTurbulence type="fractalNoise" baseFrequency="0.006 0.4" numOctaves="2" seed="9" result="streak"/>
+        <feComponentTransfer in="streak" result="scratch"><feFuncA type="discrete" tableValues="1 1 1 1 1 1 1 1 0"/></feComponentTransfer>
+        <feComposite in="speck" in2="blotch" operator="in" result="worn"/>
+        <feComposite in="worn" in2="scratch" operator="in" result="worn-all"/>
+        <feFlood flood-color="white"/>
+        <feComposite in2="worn-all" operator="in"/>
+      </filter>
+      <mask id="worn" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="372">
+        <rect width="600" height="372" fill="white" filter="url(#grain)"/>
+      </mask>
+
+      <g id="axe-shape">
+        <path d="M104 58 C110 130 106 220 97 318 C94 336 97 352 110 353 C124 354 126 339 121 321 C128 230 132 140 126 58 Z"/>
+        <path d="M98 30 L150 26 C159 25 164 30 164 39 L164 72 C164 81 159 85 150 85 L104 87 C86 91 71 108 61 130 C56 140 44 142 37 132 C14 100 8 48 26 13 C32 2 44 0 51 9 C64 23 80 31 98 30 Z"/>
+      </g>
+    </defs>
+
+    <g mask="url(#worn)">
+      <g class="art" id="art" transform="translate(522 36) rotate(22) scale(0.95) translate(-96 0)">
+        <use href="#axe-shape" id="ghost" fill="#b3161b" opacity="0.7" filter="url(#rough)"/>
+        <g filter="url(#rough)">
+          <use href="#axe-shape" fill="#17130f"/>
+          <path fill="#b3161b" d="M26 13 C8 48 14 100 37 132 C41 138 47 141 52 138 C31 104 25 55 40 18 C38 8 30 6 26 13 Z"/>
+          <path fill="#ece3cf" d="M60 26 C80 36 104 38 132 36 C120 40 92 42 70 36 C64 34 60 30 60 26 Z"/>
+          <path fill="#ece3cf" d="M110 90 C116 150 114 230 106 300 C108 232 110 160 107 96 Z"/>
+          <path fill="#ece3cf" d="M117 120 C120 170 118 220 114 262 C115 222 116 172 115 124 Z"/>
+          <path fill="#ece3cf" d="M140 40 C146 40 150 44 150 50 L150 64 C147 58 145 50 140 40 Z"/>
+          <circle fill="#ece3cf" cx="31" cy="58" r="3.2"/>
+          <circle fill="#ece3cf" cx="28" cy="84" r="2.4"/>
+          <circle fill="#ece3cf" cx="40" cy="116" r="2.8"/>
+          <g id="splatter" fill="#b3161b">
+            <circle cx="6" cy="40" r="4.5"/>
+            <circle cx="-6" cy="62" r="2.6"/>
+            <circle cx="2" cy="96" r="5.5"/>
+            <circle cx="-14" cy="104" r="2"/>
+            <circle cx="12" cy="128" r="3.4"/>
+            <circle cx="-4" cy="20" r="2.2"/>
+            <path d="M2 96 C4 104 3 118 1 128 C-1 118 -1 104 0 98 Z"/>
+            <path d="M12 128 C13 134 13 142 11 150 C10 142 10 134 11 130 Z"/>
+          </g>
+        </g>
+      </g>
+
+      <g id="ink" fill="#17130f" filter="url(#rough-fine)">
+        <g id="wordmark" font-family="Rubik" font-weight="900" font-size="84"></g>
+        <text id="version" x="30" y="112" font-family="Rubik" font-weight="900" font-size="11" letter-spacing="1.5"></text>
+        <g id="labels" font-family="Rubik" font-weight="900" font-size="12" letter-spacing="1.2" text-anchor="middle"></g>
+        <g id="ticks"></g>
+        <g id="voice-ink" font-family="Rubik" font-weight="900" font-size="20" letter-spacing="1" text-anchor="middle"></g>
+        <path id="voice-ring" fill="#b3161b"/>
+      </g>
+    </g>
+  </svg>
+
+  <i class="screw" style="inset-block-start: 10px; inset-inline-start: 10px"></i>
+  <i class="screw" style="inset-block-start: 10px; inset-inline-end: 10px"></i>
+  <i class="screw" style="inset-block-end: 10px; inset-inline-start: 10px"></i>
+  <i class="screw" style="inset-block-end: 10px; inset-inline-end: 10px"></i>
+
+  <div id="controls"></div>
+
+  <div class="voice" id="voice" role="radiogroup" aria-label="Voice"></div>
+
+  <div class="presets" id="presets" role="group" aria-label="Presets" hidden>
+    <button class="preset-step" id="preset-prev" aria-label="Previous preset">◂</button>
+    <button class="preset-name" id="preset-name" aria-label="Next preset"></button>
+    <button class="preset-step" id="preset-next" aria-label="Next preset">▸</button>
+  </div>
+
+  <span class="led" id="led"></span>
+  <div class="stomp-wrap" id="stomp-wrap"><button class="stomp" id="stomp" aria-label="Stomp" aria-pressed="true"></button></div>
+</div>
 
 <script>
 (() => {
+  const SVG = "http://www.w3.org/2000/svg";
+
+  // Where everything sits on the 600 × 372 face.
+  const LAYOUT = {
+    wordmark: { x: 26, y: 92 },
+    voice: { x: 28, y: 128, saw: 60, muff: 132, baseline: 152 },
+    presets: { x: 206, y: 130 },
+    knobs: [
+      { id: "bite", x: 66, y: 202 },
+      { id: "octave", x: 166, y: 202 },
+      { id: "fuzz", x: 266, y: 202 },
+      { id: "tone", x: 66, y: 298 },
+      { id: "level", x: 166, y: 298 },
+      { id: "blend", x: 266, y: 298 },
+    ],
+    led: { x: 524, y: 236 },
+    stomp: { x: 524, y: 300 },
+  };
+  const OCTAVE_OFFSET = 9;
+
   const params = new Map();
   const views = new Map();
   const dragging = new Set();
@@ -165,38 +397,142 @@
     ? (msg) => window.ipc.postMessage(JSON.stringify(msg))
     : mockBridge();
 
+  // A seeded wobble, so the hand-drawn jitter is the same on every load.
+  let seed = 7;
+  const wobble = (amount) => {
+    seed = (seed * 16807) % 2147483647;
+    return ((seed / 2147483647) * 2 - 1) * amount;
+  };
+
+  function svg(tag, attrs, parent) {
+    const el = document.createElementNS(SVG, tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    parent?.append(el);
+    return el;
+  }
+
+  function place(el, { x, y }) {
+    el.style.left = `${x}px`;
+    el.style.top = `${y}px`;
+  }
+
+  function watch(id, fn) {
+    if (!views.has(id)) views.set(id, []);
+    views.get(id).push(fn);
+  }
+
+  function render(id) {
+    const p = params.get(id);
+    if (p) views.get(id)?.forEach((fn) => fn(p));
+  }
+
   function setParam(id, value) {
     const p = params.get(id);
     if (!p) return;
     p.value = Math.min(1, Math.max(0, value));
     bridge({ type: "set", id, value: p.value });
-    views.get(id)?.(p);
+    render(id);
   }
 
-  function gesture(id, fn) {
-    bridge({ type: "begin", id });
+  function gesture(ids, fn) {
+    ids.forEach((id) => bridge({ type: "begin", id }));
     fn();
-    bridge({ type: "end", id });
+    ids.forEach((id) => bridge({ type: "end", id }));
   }
 
-  // ---------- controls ----------
+  // ---------- print ----------
 
-  function control(p, widget) {
-    const el = document.createElement("div");
-    el.className = "control";
-    const name = document.createElement("span");
-    name.className = "name";
-    name.textContent = p.name;
-    const text = document.createElement("span");
-    text.className = "text";
-    el.append(name, widget, text);
-    return { el, text };
+  // Each letter sits a little off in size, tilt and baseline, like hand-cut
+  // lettering.
+  function printWordmark() {
+    const g = document.getElementById("wordmark");
+    let x = LAYOUT.wordmark.x;
+    for (const letter of "HATCHET") {
+      const size = 78 + wobble(4);
+      const t = svg("text", {
+        x: 0,
+        y: 0,
+        "font-size": size.toFixed(1),
+        transform: `translate(${x.toFixed(1)} ${(LAYOUT.wordmark.y + wobble(3)).toFixed(1)}) rotate(${wobble(3.5).toFixed(2)})`,
+      }, g);
+      t.textContent = letter;
+      x += t.getComputedTextLength() - 2 + wobble(1.5);
+    }
   }
 
-  function buildKnob(p) {
-    const id = p.id;
-    const dial = document.createElement("div");
-    dial.className = "dial";
+  // A filled, tapered wedge from radius r1 to r2 at `angle` degrees.
+  function wedge(cx, cy, angle, r1, r2, w1, w2) {
+    const a = (angle * Math.PI) / 180;
+    const [sx, sy] = [Math.sin(a), -Math.cos(a)];
+    const [nx, ny] = [-sy, sx];
+    const pt = (r, w) => [cx + sx * r + nx * w, cy + sy * r + ny * w];
+    const pts = [pt(r1, w1 / 2), pt(r2, w2 / 2), pt(r2, -w2 / 2), pt(r1, -w1 / 2)];
+    return `M${pts.map(([x, y]) => `${x.toFixed(2)} ${y.toFixed(2)}`).join(" L")} Z`;
+  }
+
+  function printKnobScale({ id, x, y }) {
+    const ticks = document.getElementById("ticks");
+    const d = [];
+    for (let i = 0; i <= 10; i++) {
+      const angle = i * 27 - 135 + wobble(1.5);
+      const major = i % 5 === 0;
+      d.push(wedge(x, y, angle, 32, major ? 39 + wobble(1) : 36 + wobble(1), major ? 3.4 : 2.4, major ? 2 : 1.2));
+    }
+    svg("path", { d: d.join(" ") }, ticks);
+    const label = svg("text", { x, y: y + 49, transform: `rotate(${wobble(2).toFixed(2)} ${x} ${y + 45})` },
+      document.getElementById("labels"));
+    label.textContent = params.get(id).name.toUpperCase();
+  }
+
+  // A brush-drawn ring around the chosen voice: two offset ellipses filled
+  // with evenodd, so the line swells and thins like ink.
+  function ringPath(cx, cy, rx, ry) {
+    const ellipse = (rx, ry, dx, dy, rot) => {
+      const pts = [];
+      for (let i = 0; i <= 48; i++) {
+        const t = (i / 48) * Math.PI * 2.08 + rot;
+        pts.push([cx + dx + rx * Math.cos(t), cy + dy + ry * Math.sin(t)]);
+      }
+      return `M${pts.map(([x, y]) => `${x.toFixed(2)} ${y.toFixed(2)}`).join(" L")} Z`;
+    };
+    return `${ellipse(rx + 3.2, ry + 2.6, 1.2, 0.8, -0.3)} ${ellipse(rx, ry, -0.4, -0.3, -0.3)}`;
+  }
+
+  function printVoice() {
+    const ink = document.getElementById("voice-ink");
+    const { x, saw, muff, baseline } = LAYOUT.voice;
+    const words = [["SAW", x + saw - 28], ["MUFF", x + muff - 28]];
+    for (const [word, cx] of words) {
+      const t = svg("text", { x: cx, y: baseline }, ink);
+      t.textContent = word;
+    }
+    const ring = document.getElementById("voice-ring");
+    ring.setAttribute("fill-rule", "evenodd");
+    watch("voice", (p) => {
+      const [, cx] = words[p.value >= 0.5 ? 1 : 0];
+      ring.setAttribute("d", ringPath(cx, baseline - 7, p.value >= 0.5 ? 38 : 31, 16));
+    });
+  }
+
+  function printArt() {
+    const ghost = document.getElementById("ghost");
+    const splatter = document.getElementById("splatter");
+    watch("octave", (p) => {
+      const n = p.value * OCTAVE_OFFSET;
+      ghost.setAttribute("transform", `translate(${(-n).toFixed(2)} ${(n * 0.6).toFixed(2)})`);
+      ghost.setAttribute("opacity", p.value > 0 ? "0.7" : "0");
+    });
+    watch("fuzz", (p) => splatter.setAttribute("opacity", (0.15 + 0.85 * p.value).toFixed(2)));
+  }
+
+  // ---------- knobs ----------
+
+  function buildKnob({ id, x, y }) {
+    const p = params.get(id);
+    const host = document.createElement("div");
+    host.className = "control";
+    place(host, { x, y });
+
     const knob = document.createElement("div");
     knob.className = "knob";
     knob.tabIndex = 0;
@@ -204,26 +540,28 @@
     knob.setAttribute("aria-label", p.name);
     knob.setAttribute("aria-valuemin", "0");
     knob.setAttribute("aria-valuemax", "1");
-    const pointer = document.createElement("div");
-    pointer.className = "pointer";
-    dial.append(knob, pointer);
-    const { el, text } = control(p, dial);
+    for (const part of ["skirt", "cap", "pointer"]) {
+      const el = document.createElement("div");
+      el.className = part;
+      knob.append(el);
+    }
+    const value = document.createElement("span");
+    value.className = "value";
+    host.append(knob, value);
+    document.getElementById("controls").append(host);
 
-    views.set(id, (p) => {
-      dial.style.setProperty("--turn", p.value.toFixed(4));
+    watch(id, (p) => {
+      knob.style.setProperty("--turn", p.value.toFixed(4));
       knob.setAttribute("aria-valuenow", p.value.toFixed(4));
       knob.setAttribute("aria-valuetext", p.text);
-      text.textContent = p.text;
+      value.textContent = p.text;
     });
-
-    const stepped = p.steps > 0;
-    const snap = (v) => stepped ? Math.round(v * p.steps) / p.steps : v;
-    const stepSize = stepped ? 1 / p.steps : 0.01;
 
     knob.addEventListener("pointerdown", (e) => {
       if (e.button !== 0) return;
       knob.setPointerCapture(e.pointerId);
       knob.focus();
+      host.classList.add("active");
       dragging.add(id);
       bridge({ type: "begin", id });
       let raw = p.value;
@@ -232,13 +570,13 @@
         const fine = ev.shiftKey ? 0.15 : 1;
         raw = Math.min(1, Math.max(0, raw + ((lastY - ev.clientY) / 200) * fine));
         lastY = ev.clientY;
-        const next = snap(raw);
-        if (next !== p.value) setParam(id, next);
+        if (raw !== p.value) setParam(id, raw);
       };
       const up = () => {
         knob.removeEventListener("pointermove", move);
         knob.removeEventListener("pointerup", up);
         knob.removeEventListener("pointercancel", up);
+        host.classList.remove("active");
         dragging.delete(id);
         bridge({ type: "end", id });
       };
@@ -247,49 +585,103 @@
       knob.addEventListener("pointercancel", up);
     });
 
-    knob.addEventListener("dblclick", () => gesture(id, () => setParam(id, p.default)));
+    knob.addEventListener("dblclick", () => gesture([id], () => setParam(id, p.default)));
 
     knob.addEventListener("keydown", (e) => {
       const dir = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key];
       if (dir === undefined) return;
       e.preventDefault();
       e.stopPropagation();
-      const amount = stepped ? stepSize : stepSize * (e.shiftKey ? 10 : 1);
-      gesture(id, () => setParam(id, snap(p.value + dir * amount)));
+      gesture([id], () => setParam(id, p.value + dir * 0.01 * (e.shiftKey ? 10 : 1)));
     });
 
     knob.addEventListener("wheel", (e) => {
       e.preventDefault();
       const dir = Math.sign(-e.deltaY);
-      if (!dir) return;
-      gesture(id, () => setParam(id, snap(p.value + dir * (stepped ? stepSize : stepSize / 2))));
+      if (dir) gesture([id], () => setParam(id, p.value + dir * 0.005));
     }, { passive: false });
-
-    return el;
   }
 
-  function buildSwitch(p) {
-    const id = p.id;
-    const button = document.createElement("button");
-    button.className = "switch";
-    button.setAttribute("role", "switch");
-    button.setAttribute("aria-label", p.name);
-    const { el, text } = control(p, button);
-    views.set(id, (p) => {
-      button.setAttribute("aria-checked", String(p.value >= 0.5));
-      text.textContent = p.text;
+  // ---------- voice ----------
+
+  function buildVoice() {
+    const group = document.getElementById("voice");
+    place(group, LAYOUT.voice);
+    ["Saw", "Muff"].forEach((name, i) => {
+      const button = document.createElement("button");
+      button.setAttribute("role", "radio");
+      button.setAttribute("aria-label", name);
+      button.addEventListener("click", () => gesture(["voice"], () => setParam("voice", i)));
+      watch("voice", (p) => button.setAttribute("aria-checked", String(Math.round(p.value) === i)));
+      group.append(button);
     });
-    button.addEventListener("click", () => gesture(id, () => setParam(id, p.value >= 0.5 ? 0 : 1)));
-    return el;
   }
 
-  // Two-step parameters (bools and two-option enums) become switches,
-  // everything else a knob. Replace this with a hand-laid page once the
-  // plugin's controls settle.
+  // ---------- stomp ----------
+
+  function buildStomp() {
+    const button = document.getElementById("stomp");
+    const led = document.getElementById("led");
+    place(led, LAYOUT.led);
+    place(document.getElementById("stomp-wrap"), LAYOUT.stomp);
+    watch("stomp", (p) => {
+      const on = p.value >= 0.5;
+      led.classList.toggle("on", on);
+      button.setAttribute("aria-pressed", String(on));
+      document.getElementById("pedal").classList.toggle("bypassed", !on);
+    });
+    button.addEventListener("click", () => gesture(["stomp"], () => setParam("stomp", params.get("stomp").value >= 0.5 ? 0 : 1)));
+  }
+
+  // ---------- presets ----------
+
+  let presets = [];
+
+  function presetIndex() {
+    return presets.findIndex(({ values }) =>
+      Object.entries(values).every(([id, v]) => Math.abs((params.get(id)?.value ?? NaN) - v) < 5e-4));
+  }
+
+  function buildPresets() {
+    const box = document.getElementById("presets");
+    place(box, LAYOUT.presets);
+    box.hidden = !presets.length;
+    if (!presets.length) return;
+    const name = document.getElementById("preset-name");
+    const show = () => {
+      const i = presetIndex();
+      name.textContent = i < 0 ? "Custom" : presets[i].name;
+      name.classList.toggle("custom", i < 0);
+    };
+    const step = (dir) => {
+      const i = presetIndex();
+      const next = i < 0 ? (dir > 0 ? 0 : presets.length - 1) : (i + dir + presets.length) % presets.length;
+      const { values } = presets[next];
+      gesture(Object.keys(values), () => Object.entries(values).forEach(([id, v]) => setParam(id, v)));
+    };
+    for (const id of Object.keys(presets[0].values)) watch(id, show);
+    document.getElementById("preset-prev").addEventListener("click", () => step(-1));
+    document.getElementById("preset-next").addEventListener("click", () => step(1));
+    name.addEventListener("click", () => step(1));
+  }
+
+  let built = false;
+
   function build() {
-    const root = document.getElementById("controls");
-    root.replaceChildren(...[...params.values()].map((p) => p.steps === 1 ? buildSwitch(p) : buildKnob(p)));
-    for (const p of params.values()) views.get(p.id)?.(p);
+    if (!built) {
+      printWordmark();
+      LAYOUT.knobs.forEach((k) => {
+        printKnobScale(k);
+        buildKnob(k);
+      });
+      printVoice();
+      printArt();
+      buildVoice();
+      buildStomp();
+      buildPresets();
+      built = true;
+    }
+    for (const id of params.keys()) render(id);
   }
 
   // ---------- messages ----------
@@ -306,13 +698,14 @@
     target.dispatchEvent(new KeyboardEvent(event, { ...init, bubbles: true, cancelable: true }));
   }
 
-  window.onPluginMessage = (msg) => {
+  window.onPluginMessage = async (msg) => {
     switch (msg.type) {
       case "key": return forwardKey(msg);
       case "init":
-        document.getElementById("version").textContent = `v${msg.version}`;
-        params.clear();
-        msg.params.forEach((p) => params.set(p.id, { ...p, value: p.default, text: "" }));
+        await document.fonts.load('900 84px "Rubik"');
+        document.getElementById("version").textContent = `V${msg.version}`.toUpperCase();
+        presets = msg.presets ?? [];
+        if (!built) msg.params.forEach((p) => params.set(p.id, { ...p, value: p.default, text: "" }));
         build();
         return;
       case "values":
@@ -321,7 +714,7 @@
           if (!p) continue;
           p.text = text;
           if (!dragging.has(id)) p.value = value;
-          views.get(id)?.(p);
+          render(id);
         }
         return;
     }
@@ -329,28 +722,29 @@
 
   // ---------- browser mock ----------
 
-  // Stands in for the plugin in a browser, with the parameters and text
-  // from mock.json, which the tests write from the plugin's params.
+  // Stands in for the plugin in a browser, with the parameters, text and
+  // presets from mock.json, which the tests write from the plugin.
   function mockBridge() {
     const version = new URLSearchParams(location.search).get("version") ?? "0.0.0";
-    const specs = fetch("mock.json").then((r) => r.json()).then((mock) => new Map(mock.params.map((p) => [p.id, p])));
+    const mock = fetch("mock.json").then((r) => r.json());
     const values = {};
     const send = (msg) => setTimeout(() => window.onPluginMessage(msg));
     const text = (p, n) => p.texts[Math.round(n * (p.texts.length - 1))];
-    const sendValues = (specs, ids) => send({
-      type: "values",
-      values: ids.map((id) => ({ id, value: values[id], text: text(specs.get(id), values[id]) })),
-    });
-    return (msg) => specs.then((specs) => {
+    return (msg) => mock.then(({ params: list, presets }) => {
+      const specs = new Map(list.map((p) => [p.id, p]));
+      const sendValues = (ids) => send({
+        type: "values",
+        values: ids.map((id) => ({ id, value: values[id], text: text(specs.get(id), values[id]) })),
+      });
       switch (msg.type) {
         case "ready":
           for (const p of specs.values()) values[p.id] ??= p.default;
-          send({ type: "init", version, params: [...specs.values()].map(({ texts, ...rest }) => rest) });
-          sendValues(specs, [...specs.keys()]);
+          send({ type: "init", version, presets, params: list.map(({ texts, ...rest }) => rest) });
+          setTimeout(() => sendValues([...specs.keys()]), 50);
           return;
         case "set":
           values[msg.id] = msg.value;
-          sendValues(specs, [msg.id]);
+          sendValues([msg.id]);
           return;
       }
     });

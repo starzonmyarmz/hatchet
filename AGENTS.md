@@ -23,7 +23,8 @@ Work on the editor in a browser against the mock: `cd ui && python3 -m http.serv
 ## Layout
 
 - `plugin/src/engine.rs`: the DSP, in f64, with no host types, so `cargo test` runs it offline.
-- `plugin/src/params.rs`: the parameters. Their defaults come from `Settings::default()`, and `settings()` turns them into the engine's `Settings`.
+- `plugin/src/params.rs`: the parameters. Their defaults come from `Controls::default()`, and `controls()` reads them; `Controls::settings()` in `engine.rs` maps the six knobs onto the engine's raw `Settings` (Bite sets Tight and Push, Fuzz sets the gate).
+- `plugin/src/presets.rs`: the factory presets, as `Controls`, sent to the page in `init`. They leave Blend and Stomp alone, and a test keeps each within 3 dB of Init.
 - `plugin/src/lib.rs`: host plumbing, plugin IDs and `PAGE` (title, window size, version).
 - `plugin/src/editor.rs`, `bridge.rs`: the webview editor and its message bridge. Don't add another channel to `editor.rs`; use `WebEditor::with_feed`.
 - `packaging/hatchet.rb`: the cask template `starzonmyarmz/homebrew-tap` renders from each release.
