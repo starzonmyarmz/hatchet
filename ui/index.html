@@ -176,43 +176,29 @@
 
   /* ---------- voice ---------- */
 
-  /* A mini toggle seen from above: a hex nut and washer with a chrome bat
-     lever thrown toward the chosen voice. */
+  /* A mini toggle seen from above, drawn in SVG: washer, faceted hex nut,
+     threaded bushing and a tapered bat lever thrown toward the voice. */
   .toggle {
     position: absolute;
     translate: -50% -50%;
-    inline-size: 64px;
-    block-size: 40px;
+    inline-size: 104px;
+    block-size: 62px;
     cursor: pointer;
 
-    & .washer {
-      position: absolute;
-      inset: 4px 16px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 40% 35%, var(--chrome-hi), var(--chrome) 55%, var(--chrome-lo));
-      box-shadow: 0 2px 3px rgb(0 0 0 / 0.45), inset 0 0 0 1px rgb(0 0 0 / 0.2);
+    & svg {
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+      overflow: visible;
     }
 
-    & .nut {
-      position: absolute;
-      inset: 9px 21px;
-      clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
-      background: linear-gradient(160deg, var(--chrome-hi), var(--chrome) 45%, var(--chrome-lo));
+    & .throw {
+      transform-box: view-box;
+      transform-origin: 40px 24px;
+      transition: transform 90ms;
     }
 
-    & .lever {
-      position: absolute;
-      inset-block: 13px;
-      inset-inline-start: 32px;
-      inline-size: 30px;
-      border-radius: 3px 8px 8px 3px;
-      transform-origin: 0 50%;
-      background: linear-gradient(180deg, var(--chrome-hi), var(--chrome) 45%, var(--chrome-lo));
-      box-shadow: 0 4px 4px rgb(0 0 0 / 0.4), inset 0 0 0 1px rgb(0 0 0 / 0.15);
-      transition: scale 90ms;
-    }
-
-    &[aria-checked="false"] .lever { scale: -1 1; }
+    &[aria-checked="false"] .throw { transform: scale(-1, 1); }
   }
 
   /* ---------- presets ---------- */
@@ -228,7 +214,7 @@
   .preset-window {
     display: grid;
     place-items: center;
-    inline-size: 118px;
+    inline-size: 158px;
     block-size: 32px;
     padding: 4px;
     border-radius: 4px;
@@ -248,6 +234,8 @@
     font-size: 12px;
     letter-spacing: 0.06em;
     text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
     cursor: pointer;
 
     &.custom { color: rgb(23 19 15 / 0.5); }
@@ -356,7 +344,9 @@
         <feComposite in2="worn-all" operator="in"/>
       </filter>
       <filter id="knockout" filterUnits="userSpaceOnUse" x="0" y="0" width="600" height="372">
-        <feMorphology operator="dilate" radius="3.5"/>
+        <feMorphology operator="dilate" radius="4.5" result="fat"/>
+        <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="3" seed="13" result="wobble"/>
+        <feDisplacementMap in="fat" in2="wobble" scale="9" xChannelSelector="R" yChannelSelector="G"/>
       </filter>
       <mask id="letters-out" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="372">
         <rect width="600" height="372" fill="white"/>
@@ -374,8 +364,7 @@
 
     <g mask="url(#worn)">
       <g mask="url(#letters-out)">
-      <g class="art" id="art" transform="translate(468 -24) rotate(14) scale(1.62) translate(-96 0)">
-        <use href="#axe-shape" id="ghost" fill="#b3161b" opacity="0.7" filter="url(#rough)"/>
+      <g class="art" id="art" transform="translate(508 -34) rotate(14) scale(1.8) translate(-96 0)">
         <g filter="url(#rough)">
           <use href="#axe-shape" fill="#17130f"/>
           <path fill="#b3161b" d="M26 13 C8 48 14 100 37 132 C41 138 47 141 52 138 C31 104 25 55 40 18 C38 8 30 6 26 13 Z"/>
@@ -418,7 +407,36 @@
   <div id="controls"></div>
 
   <button class="toggle" id="voice" role="switch" aria-label="Muff voice">
-    <span class="washer"></span><span class="nut"></span><span class="lever"></span>
+    <svg viewBox="0 0 80 48" aria-hidden="true">
+      <defs>
+        <radialGradient id="tg-washer" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fbfbf9"/><stop offset="0.6" stop-color="#b8bbbe"/><stop offset="1" stop-color="#6d7074"/></radialGradient>
+        <linearGradient id="tg-lever" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d6064"/><stop offset="0.3" stop-color="#fbfbf9"/><stop offset="0.48" stop-color="#e3e5e6"/><stop offset="0.8" stop-color="#8d9094"/><stop offset="1" stop-color="#4b4e52"/></linearGradient>
+        <radialGradient id="tg-ball" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.35" stop-color="#d8dadc"/><stop offset="1" stop-color="#55585c"/></radialGradient>
+        <filter id="tg-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6"/></filter>
+      </defs>
+      <ellipse cx="40" cy="27" rx="17" ry="16" fill="#000" opacity="0.35" filter="url(#tg-blur)"/>
+      <circle cx="40" cy="24" r="16.5" fill="url(#tg-washer)"/>
+      <circle cx="40" cy="24" r="14.5" fill="#8d9094"/>
+      <circle cx="40" cy="24" r="14" fill="url(#tg-washer)"/>
+      <path fill="#c9cbce" d="M40 24 L52.50 24.00 L46.25 34.83 Z"/>
+      <path fill="#8e9195" d="M40 24 L46.25 34.83 L33.75 34.83 Z"/>
+      <path fill="#6f7276" d="M40 24 L33.75 34.83 L27.50 24.00 Z"/>
+      <path fill="#a4a7ab" d="M40 24 L27.50 24.00 L33.75 13.17 Z"/>
+      <path fill="#eef0f1" d="M40 24 L33.75 13.17 L46.25 13.17 Z"/>
+      <path fill="#fbfbf9" d="M40 24 L46.25 13.17 L52.50 24.00 Z"/>
+      <circle cx="40" cy="24" r="7.6" fill="#5d6064"/>
+      <circle cx="40" cy="24" r="6.9" fill="#d9dbdd"/>
+      <circle cx="40" cy="24" r="6.2" fill="#5d6064"/>
+      <circle cx="40" cy="24" r="5.5" fill="#d9dbdd"/>
+      <circle cx="40" cy="24" r="4.8" fill="#5d6064"/>
+      <circle cx="40" cy="24" r="4.1" fill="#d9dbdd"/>
+      <g class="throw">
+        <path d="M41 29 L66 30 C71 30 75 31.5 75 34.5 C75 37.5 71 39 66 38.6 L41 35 Z" fill="#000" opacity="0.45" filter="url(#tg-blur)"/>
+        <path d="M40 20.3 L62 19 C63.5 19 63.5 29 62 29 L40 27.7 Z" fill="url(#tg-lever)"/>
+        <circle cx="66.5" cy="24" r="6.6" fill="url(#tg-ball)"/>
+        <circle cx="40" cy="24" r="4.4" fill="url(#tg-ball)"/>
+      </g>
+    </svg>
   </button>
 
   <div class="presets" id="presets" role="group" aria-label="Presets" hidden>
@@ -438,8 +456,8 @@
   // Where everything sits on the 600 × 372 face.
   const LAYOUT = {
     wordmark: { x: 26, y: 92 },
-    voice: { x: 88, y: 140, saw: 36, muff: 146 },
-    presets: { x: 292, y: 140 },
+    voice: { x: 102, y: 140, saw: 30, muff: 168 },
+    presets: { x: 334, y: 140 },
     knobs: [
       { id: "bite", x: 66, y: 202 },
       { id: "octave", x: 166, y: 202 },
@@ -451,7 +469,6 @@
     led: { x: 524, y: 236 },
     stomp: { x: 524, y: 300 },
   };
-  const OCTAVE_OFFSET = 9;
 
   const params = new Map();
   const views = new Map();
@@ -556,14 +573,6 @@
     const { y, saw, muff } = LAYOUT.voice;
     svg("text", { x: saw, y: y + 5 }, ink).textContent = "SAW";
     svg("text", { x: muff, y: y + 5 }, ink).textContent = "MUFF";
-  }
-
-  function printArt() {
-    const ghost = document.getElementById("ghost");
-    watch("octave", (p) => {
-      const n = p.value * OCTAVE_OFFSET;
-      ghost.setAttribute("transform", `translate(${(-n).toFixed(2)} ${(n * 0.6).toFixed(2)})`);
-    });
   }
 
   // ---------- knobs ----------
@@ -709,7 +718,6 @@
         buildKnob(k);
       });
       printVoice();
-      printArt();
       buildVoice();
       buildStomp();
       buildPresets();
