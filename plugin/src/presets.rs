@@ -26,9 +26,13 @@ pub const PRESETS: &[Preset] = &[
     Preset { name: "Amp Kicker", controls: Controls { bite: 0.8, fuzz: 0.2, tone: 0.6, level_db: 10.5, ..BASE } },
     Preset { name: "Basement Show", controls: Controls { bite: 0.4, fuzz: 0.5, tone: 0.45, ..BASE } },
     Preset { name: "Chainsaw", controls: Controls { bite: 0.7, fuzz: 0.85, tone: 0.6, ..BASE } },
+    Preset { name: "Mosh Call", controls: Controls { bite: 1.0, fuzz: 0.7, ..BASE } },
+    Preset { name: "Rusty Blade", controls: Controls { bite: 0.9, fuzz: 0.35, tone: 0.3, level_db: 5.0, ..BASE } },
     Preset { name: "Ring Mod Riot", controls: Controls { octave: 1.0, bite: 0.6, fuzz: 0.85, ..BASE } },
     Preset { name: "Wall of Muff", controls: Controls { bite: 0.2, fuzz: 0.8, tone: 0.4, ..MUFF } },
     Preset { name: "Splat", controls: Controls { octave: 0.7, bite: 0.45, fuzz: 0.9, tone: 0.55, ..MUFF } },
+    Preset { name: "Feedback Hymn", controls: Controls { bite: 0.3, fuzz: 1.0, tone: 0.65, ..MUFF } },
+    Preset { name: "Sludge", controls: Controls { bite: 0.0, fuzz: 0.75, tone: 0.3, ..MUFF } },
 ];
 
 /// The presets as the page wants them: names and normalized values keyed by
