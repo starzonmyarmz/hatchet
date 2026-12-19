@@ -2,10 +2,12 @@ pub mod bridge;
 mod editor;
 pub mod engine;
 pub mod params;
+pub mod presets;
 
 use engine::Engine;
 use nice_plug::prelude::*;
 use params::HatchetParams;
+use serde_json::json;
 use std::sync::Arc;
 
 static PAGE: editor::Page = editor::Page {
@@ -53,7 +55,8 @@ impl Plugin for Hatchet {
     }
 
     fn editor(&mut self, _executor: AsyncExecutor<Self>) -> Option<Self::Editor> {
-        Some(editor::WebEditor::new(&PAGE, self.params.clone()))
+        let presets = presets::describe(|s| self.params.normalized(s));
+        Some(editor::WebEditor::new(&PAGE, self.params.clone()).with_init(json!({ "presets": presets })))
     }
 
     fn activate(

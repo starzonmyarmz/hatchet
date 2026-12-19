@@ -8,9 +8,9 @@ const MOCK_STEPS: usize = 100;
 
 /// What `ui/mock.json` holds: the `init` message's parameters plus each
 /// one's formatted text at every step, so the page runs in a browser with
-/// the plugin's real parameters.
-pub fn mock(params: Arc<dyn Params>) -> Value {
-    let bridge = Bridge::new(params, "");
+/// the plugin's real parameters, plus the `init` extras.
+pub fn mock(params: Arc<dyn Params>, init: Value) -> Value {
+    let bridge = Bridge::new(params, "", Value::Null);
     let params: Vec<Value> = bridge
         .describe()
         .into_iter()
@@ -23,7 +23,14 @@ pub fn mock(params: Arc<dyn Params>) -> Value {
             param
         })
         .collect();
-    json!({ "params": params })
+    with_extras(json!({ "params": params }), &init)
+}
+
+fn with_extras(mut message: Value, extras: &Value) -> Value {
+    if let (Some(message), Some(extras)) = (message.as_object_mut(), extras.as_object()) {
+        message.extend(extras.clone());
+    }
+    message
 }
 
 /// Speaks the page's message protocol for any `#[derive(Params)]` struct:
@@ -33,15 +40,17 @@ pub struct Bridge {
     /// Keeps the params alive for the pointers below.
     _params: Arc<dyn Params>,
     version: &'static str,
+    /// More fields for the `init` message.
+    init: Value,
     entries: Vec<(String, ParamPtr)>,
     sent: Vec<f32>,
 }
 
 impl Bridge {
-    pub fn new(params: Arc<dyn Params>, version: &'static str) -> Self {
+    pub fn new(params: Arc<dyn Params>, version: &'static str, init: Value) -> Self {
         let entries: Vec<_> = params.param_map().into_iter().map(|(id, ptr, _group)| (id, ptr)).collect();
         let sent = vec![f32::NAN; entries.len()];
-        Self { _params: params, version, entries, sent }
+        Self { _params: params, version, init, entries, sent }
     }
 
     fn find(&self, msg: &Value) -> Option<ParamPtr> {
@@ -54,7 +63,8 @@ impl Bridge {
         match (msg["type"].as_str().unwrap_or_default(), ptr) {
             ("ready", _) => {
                 self.sent.fill(f32::NAN);
-                out.push(json!({ "type": "init", "version": self.version, "params": self.describe() }));
+                let init = json!({ "type": "init", "version": self.version, "params": self.describe() });
+                out.push(with_extras(init, &self.init));
             }
             ("begin", Some(ptr)) => unsafe { context.raw_begin_set_parameter(ptr) },
             ("set", Some(ptr)) => {

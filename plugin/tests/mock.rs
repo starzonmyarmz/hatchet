@@ -3,11 +3,15 @@ use std::sync::Arc;
 
 use hatchet::bridge;
 use hatchet::params::HatchetParams;
+use hatchet::presets;
+use serde_json::json;
 
 #[test]
 fn ui_mock_matches_params() {
     let path = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../ui/mock.json");
-    let mock = serde_json::to_string_pretty(&bridge::mock(Arc::new(HatchetParams::default()))).unwrap() + "\n";
+    let params = Arc::new(HatchetParams::default());
+    let init = json!({ "presets": presets::describe(|s| params.normalized(s)) });
+    let mock = serde_json::to_string_pretty(&bridge::mock(params, init)).unwrap() + "\n";
     if std::env::var_os("BLESS").is_some() {
         std::fs::write(&path, mock).unwrap();
         return;

@@ -39,6 +39,7 @@ pub type Feed = Arc<dyn Fn() -> Option<Value> + Send + Sync>;
 pub struct WebEditor {
     page: &'static Page,
     params: Arc<dyn Params>,
+    init: Value,
     feed: Option<Feed>,
     changed: Arc<AtomicBool>,
     scale_factor: Arc<AtomicU64>,
@@ -49,10 +50,17 @@ impl WebEditor {
         Self {
             page,
             params,
+            init: Value::Null,
             feed: None,
             changed: Arc::new(AtomicBool::new(true)),
             scale_factor: Arc::new(AtomicU64::new(1f64.to_bits())),
         }
+    }
+
+    /// Extra fields to send the page in its `init` message.
+    pub fn with_init(mut self, init: Value) -> Self {
+        self.init = init;
+        self
     }
 
     #[allow(dead_code)]
@@ -100,6 +108,7 @@ impl Editor for WebEditor {
         });
         let page = self.page;
         let params = self.params.clone();
+        let init = self.init.clone();
         let feed = self.feed.clone();
         let changed = self.changed.clone();
         changed.store(true, Ordering::Release);
@@ -124,7 +133,7 @@ impl Editor for WebEditor {
                         webview: None,
                         tx: Some(tx),
                         inbox,
-                        bridge: Bridge::new(params, page.version),
+                        bridge: Bridge::new(params, page.version, init),
                         feed,
                         ready: false,
                         page_has_focus: false,
