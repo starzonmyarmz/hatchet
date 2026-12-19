@@ -4,6 +4,8 @@ What changed for people using Hatchet, newest first. Code-only work stays in the
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-19
+
 ### Added
 
 - A fuzz to put in front of an amp, with two voices: Saw, a hard-clipped buzzsaw, and Muff, a thick, sustaining fuzz. Bite cuts the lows and pushes the mids before the fuzz, Octave blends in an octave up for a splattier sound, and turning up Fuzz also gates the hiss between notes.
