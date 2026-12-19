@@ -2,7 +2,7 @@
 
 Hardcore fuzz built to hit an amp, from buzzsaw to splat: a VST3 and CLAP plugin
 
-<img src="docs/hatchet.png" width="633" alt="Hatchet, a cream pedal screen-printed in rough black ink with a jittery HATCHET wordmark, a SAW / MUFF choice with a red hand-drawn ring around SAW, a masking-tape preset strip, Bite, Octave, Fuzz, Tone, Level and Blend knobs, a big hand-inked hatchet with a red edge, a red LED and a chrome footswitch">
+<img src="docs/hatchet.png" width="633" alt="Hatchet, a cream pedal screen-printed in rough black ink: a jittery HATCHET wordmark cut into a huge inked hatchet with a red edge that runs off the top and bottom, a chrome toggle between SAW and MUFF, a preset window between two chrome buttons, Bite, Octave, Fuzz, Tone, Level and Blend knobs, a red LED and a chrome footswitch">
 
 A VST3 and CLAP plugin for macOS and Windows: a fuzz to put in front of
 an amp sim, cranked like a JCM800, for the tight, nasty hardcore tones of

@@ -28,11 +28,11 @@ Every plugin gets its own look, but they share an approach.
 Settled with the user; keep to it.
 
 - **Object:** a cream powder-coated pedal face, 600 × 372 in a 640 × 420 window, with chrome corner screws, black knurled knobs, a chrome footswitch and a red LED. Everything else is printed on it.
-- **Palette:** see Tokens. Black ink for everything printed, and red as the only other ink (the hatchet's edge, its splatter, the voice ring and the octave misprint). The LED is the only other red.
-- **Ink:** hand-inked screen print, like a tour shirt. **No SVG strokes**: every line is a filled shape whose width swells and thins (ticks are tapered wedges, the voice ring is two offset ellipses filled evenodd, highlights and wood grain are filled slivers). `#rough` bleeds the art's edges, `#rough-fine` the type's, and the `#worn` mask knocks out blotches and scratches. Keep the fine speckle sparse: dense, even speckle (like Rubik Distressed's built-in wear) looks fake.
+- **Palette:** see Tokens. Black ink for everything printed, and red as the only other ink (the hatchet's edge, its splatter and the octave misprint). The LED is the only other red.
+- **Ink:** hand-inked screen print, like a tour shirt. **No SVG strokes**: every line is a filled shape whose width swells and thins (ticks are tapered wedges, highlights and wood grain are filled slivers). `#rough` bleeds the art's edges, `#rough-fine` the type's, and the `#worn` mask knocks out blotches and scratches. Keep the fine speckle sparse: dense, even speckle (like Rubik Distressed's built-in wear) looks fake.
 - **Wordmark font:** Rubik Black (instanced at weight 900 and subset in `ui/fonts`), with each letter of HATCHET jittered in size, tilt and baseline from a seeded wobble. Chosen over Rubik Distressed, Metal Mania, Permanent Marker and New Rocker, and after a rejected stencil-on-rusted-steel direction. Labels, the voice words and the preset tape use it too.
-- **Art:** a big hatchet, tilted 22°, on the right. It follows the params: Octave prints a second, red copy of it off register (up to 9 units down-left), Fuzz brings in the red splatter off the edge, and Stomp off fades the art to 35%.
-- **Controls:** a SAW / MUFF voice choice with a red hand-drawn ring around the chosen one; BITE, OCTAVE and FUZZ over TONE, LEVEL and BLEND as 56 px knobs with inked scales; presets on a strip of masking tape with ◂ ▸; the footswitch and LED bottom right. Values show in a small black tooltip over the knob.
+- **Art:** a huge hatchet, tilted 14°, that bleeds off the top and bottom of the face. HATCHET prints over it, with the letters (dilated) masked out of the axe so they read over the black. The axe never fades or moves; only Octave changes it, printing a second, red copy off register (up to 9 units down-left).
+- **Controls:** every control is a physical part and sits square, never at an angle. A chrome mini toggle (hex nut, washer and bat lever thrown left or right) between printed SAW and MUFF; BITE, OCTAVE and FUZZ over TONE, LEVEL and BLEND as 56 px black knurled knobs with inked scales; presets in a recessed chrome-bezel window with a paper label, between two chrome push buttons that sink when pressed; the footswitch and LED bottom right. Printed labels sit square too. Values show in a small black tooltip over the knob.
 - **Version placement:** printed small under the wordmark (`V1.2.0`).
 
 ## Tokens
@@ -46,9 +46,9 @@ Every color, size and space comes from a token. If nothing fits, add a token her
 | `--ink` | `#17130f` | everything printed in black, and the value tooltip |
 | `--red` | `#b3161b` | the one red ink |
 | `--knob`, `--knob-hi` | `#1d1a18`, `#4a4540` | knob caps and knurls |
-| `--chrome-hi`, `--chrome`, `--chrome-lo` | `#fbfbf9`, `#c4c6c8`, `#6d7074` | screws and the footswitch |
+| `--chrome-hi`, `--chrome`, `--chrome-lo` | `#fbfbf9`, `#c4c6c8`, `#6d7074` | screws, the voice toggle, the preset bezel and buttons, and the footswitch |
 | `--led`, `--led-off` | `#ff3b30`, `#5a1a1f` | the LED |
-| `--tape` | `#e9d9a6` | the preset strip |
+| `--tape` | `#e9d9a6` | the paper label in the preset window |
 | `--display` | Rubik Black | all type |
 
 ## Components

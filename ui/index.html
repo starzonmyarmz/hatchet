@@ -82,10 +82,8 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    transition: opacity 300ms;
+    clip-path: inset(0 round 18px);
   }
-
-  .pedal.bypassed .art { opacity: 0.35; }
 
   .screw {
     position: absolute;
@@ -178,54 +176,110 @@
 
   /* ---------- voice ---------- */
 
-  .voice {
+  /* A mini toggle seen from above: a hex nut and washer with a chrome bat
+     lever thrown toward the chosen voice. */
+  .toggle {
     position: absolute;
-    display: flex;
-    gap: 6px;
-  }
-
-  .voice button {
+    translate: -50% -50%;
     inline-size: 64px;
-    block-size: 34px;
+    block-size: 40px;
     cursor: pointer;
+
+    & .washer {
+      position: absolute;
+      inset: 4px 16px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 35%, var(--chrome-hi), var(--chrome) 55%, var(--chrome-lo));
+      box-shadow: 0 2px 3px rgb(0 0 0 / 0.45), inset 0 0 0 1px rgb(0 0 0 / 0.2);
+    }
+
+    & .nut {
+      position: absolute;
+      inset: 9px 21px;
+      clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+      background: linear-gradient(160deg, var(--chrome-hi), var(--chrome) 45%, var(--chrome-lo));
+    }
+
+    & .lever {
+      position: absolute;
+      inset-block: 13px;
+      inset-inline-start: 32px;
+      inline-size: 30px;
+      border-radius: 3px 8px 8px 3px;
+      transform-origin: 0 50%;
+      background: linear-gradient(180deg, var(--chrome-hi), var(--chrome) 45%, var(--chrome-lo));
+      box-shadow: 0 4px 4px rgb(0 0 0 / 0.4), inset 0 0 0 1px rgb(0 0 0 / 0.15);
+      transition: scale 90ms;
+    }
+
+    &[aria-checked="false"] .lever { scale: -1 1; }
   }
 
   /* ---------- presets ---------- */
 
   .presets {
     position: absolute;
+    translate: -50% -50%;
     display: flex;
     align-items: center;
-    inline-size: 176px;
-    block-size: 30px;
-    rotate: -2deg;
-    background:
-      linear-gradient(90deg, rgb(0 0 0 / 0.06), transparent 8% 92%, rgb(0 0 0 / 0.06)),
-      var(--tape);
-    clip-path: polygon(0 6%, 3% 0, 97% 4%, 100% 0, 98% 50%, 100% 96%, 96% 100%, 4% 94%, 0 100%, 2% 50%);
-    box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
-    color: var(--ink);
-    font-family: var(--display);
-    font-weight: 900;
-    text-transform: uppercase;
+    gap: 8px;
   }
 
-  .preset-step {
-    inline-size: 26px;
-    block-size: 100%;
-    font-size: 11px;
-    cursor: pointer;
+  .preset-window {
+    display: grid;
+    place-items: center;
+    inline-size: 118px;
+    block-size: 32px;
+    padding: 4px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, var(--chrome-lo), var(--chrome) 60%, var(--chrome-hi));
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.6), 0 -1px 0 rgb(0 0 0 / 0.15);
   }
 
   .preset-name {
-    flex: 1;
+    inline-size: 100%;
     block-size: 100%;
-    font-size: 13px;
-    letter-spacing: 0.04em;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #d8cda9, var(--tape) 30%);
+    box-shadow: inset 0 2px 3px rgb(0 0 0 / 0.45);
+    color: var(--ink);
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: 12px;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     cursor: pointer;
 
-    &.custom { opacity: 0.55; }
+    &.custom { color: rgb(23 19 15 / 0.5); }
+  }
+
+  .preset-step {
+    position: relative;
+    inline-size: 26px;
+    block-size: 26px;
+    border-radius: 50%;
+    cursor: pointer;
+    background: radial-gradient(circle at 40% 30%, var(--chrome-hi), var(--chrome) 55%, var(--chrome-lo));
+    box-shadow: 0 3px 0 #6f7276, 0 5px 5px rgb(0 0 0 / 0.45), inset 0 0 0 1px rgb(0 0 0 / 0.2);
+    transition: translate 60ms, box-shadow 60ms;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 8px 9px 8px 10px;
+      background: var(--ink);
+      clip-path: polygon(0 50%, 100% 0, 100% 100%);
+    }
+
+    &.next::after {
+      inset: 8px 10px 8px 9px;
+      clip-path: polygon(0 0, 100% 50%, 0 100%);
+    }
+
+    &:active {
+      translate: 0 2px;
+      box-shadow: 0 1px 0 #6f7276, 0 2px 3px rgb(0 0 0 / 0.45), inset 0 0 0 1px rgb(0 0 0 / 0.2);
+    }
   }
 
   /* ---------- footswitch ---------- */
@@ -301,6 +355,13 @@
         <feFlood flood-color="white"/>
         <feComposite in2="worn-all" operator="in"/>
       </filter>
+      <filter id="knockout" filterUnits="userSpaceOnUse" x="0" y="0" width="600" height="372">
+        <feMorphology operator="dilate" radius="3.5"/>
+      </filter>
+      <mask id="letters-out" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="372">
+        <rect width="600" height="372" fill="white"/>
+        <g id="knockout-letters" fill="black" filter="url(#knockout)"></g>
+      </mask>
       <mask id="worn" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="372">
         <rect width="600" height="372" fill="white" filter="url(#grain)"/>
       </mask>
@@ -312,7 +373,8 @@
     </defs>
 
     <g mask="url(#worn)">
-      <g class="art" id="art" transform="translate(522 36) rotate(22) scale(0.95) translate(-96 0)">
+      <g mask="url(#letters-out)">
+      <g class="art" id="art" transform="translate(468 -24) rotate(14) scale(1.62) translate(-96 0)">
         <use href="#axe-shape" id="ghost" fill="#b3161b" opacity="0.7" filter="url(#rough)"/>
         <g filter="url(#rough)">
           <use href="#axe-shape" fill="#17130f"/>
@@ -324,7 +386,7 @@
           <circle fill="#ece3cf" cx="31" cy="58" r="3.2"/>
           <circle fill="#ece3cf" cx="28" cy="84" r="2.4"/>
           <circle fill="#ece3cf" cx="40" cy="116" r="2.8"/>
-          <g id="splatter" fill="#b3161b">
+          <g fill="#b3161b">
             <circle cx="6" cy="40" r="4.5"/>
             <circle cx="-6" cy="62" r="2.6"/>
             <circle cx="2" cy="96" r="5.5"/>
@@ -336,14 +398,14 @@
           </g>
         </g>
       </g>
+      </g>
 
       <g id="ink" fill="#17130f" filter="url(#rough-fine)">
         <g id="wordmark" font-family="Rubik" font-weight="900" font-size="84"></g>
         <text id="version" x="30" y="112" font-family="Rubik" font-weight="900" font-size="11" letter-spacing="1.5"></text>
         <g id="labels" font-family="Rubik" font-weight="900" font-size="12" letter-spacing="1.2" text-anchor="middle"></g>
         <g id="ticks"></g>
-        <g id="voice-ink" font-family="Rubik" font-weight="900" font-size="20" letter-spacing="1" text-anchor="middle"></g>
-        <path id="voice-ring" fill="#b3161b"/>
+        <g id="voice-ink" font-family="Rubik" font-weight="900" font-size="14" letter-spacing="1.2" text-anchor="middle"></g>
       </g>
     </g>
   </svg>
@@ -355,12 +417,14 @@
 
   <div id="controls"></div>
 
-  <div class="voice" id="voice" role="radiogroup" aria-label="Voice"></div>
+  <button class="toggle" id="voice" role="switch" aria-label="Muff voice">
+    <span class="washer"></span><span class="nut"></span><span class="lever"></span>
+  </button>
 
   <div class="presets" id="presets" role="group" aria-label="Presets" hidden>
-    <button class="preset-step" id="preset-prev" aria-label="Previous preset">◂</button>
-    <button class="preset-name" id="preset-name" aria-label="Next preset"></button>
-    <button class="preset-step" id="preset-next" aria-label="Next preset">▸</button>
+    <button class="preset-step prev" id="preset-prev" aria-label="Previous preset"></button>
+    <div class="preset-window"><button class="preset-name" id="preset-name" aria-label="Next preset"></button></div>
+    <button class="preset-step next" id="preset-next" aria-label="Next preset"></button>
   </div>
 
   <span class="led" id="led"></span>
@@ -374,8 +438,8 @@
   // Where everything sits on the 600 × 372 face.
   const LAYOUT = {
     wordmark: { x: 26, y: 92 },
-    voice: { x: 28, y: 128, saw: 60, muff: 132, baseline: 152 },
-    presets: { x: 206, y: 130 },
+    voice: { x: 88, y: 140, saw: 36, muff: 146 },
+    presets: { x: 292, y: 140 },
     knobs: [
       { id: "bite", x: 66, y: 202 },
       { id: "octave", x: 166, y: 202 },
@@ -443,19 +507,23 @@
   // ---------- print ----------
 
   // Each letter sits a little off in size, tilt and baseline, like hand-cut
-  // lettering.
+  // lettering. A dilated cream copy underneath knocks the axe out around it.
   function printWordmark() {
     const g = document.getElementById("wordmark");
+    const knockout = document.getElementById("knockout-letters");
     let x = LAYOUT.wordmark.x;
     for (const letter of "HATCHET") {
-      const size = 78 + wobble(4);
-      const t = svg("text", {
+      const attrs = {
         x: 0,
         y: 0,
-        "font-size": size.toFixed(1),
+        "font-family": "Rubik",
+        "font-weight": 900,
+        "font-size": (78 + wobble(4)).toFixed(1),
         transform: `translate(${x.toFixed(1)} ${(LAYOUT.wordmark.y + wobble(3)).toFixed(1)}) rotate(${wobble(3.5).toFixed(2)})`,
-      }, g);
+      };
+      const t = svg("text", attrs, g);
       t.textContent = letter;
+      svg("text", attrs, knockout).textContent = letter;
       x += t.getComputedTextLength() - 2 + wobble(1.5);
     }
   }
@@ -479,50 +547,23 @@
       d.push(wedge(x, y, angle, 32, major ? 39 + wobble(1) : 36 + wobble(1), major ? 3.4 : 2.4, major ? 2 : 1.2));
     }
     svg("path", { d: d.join(" ") }, ticks);
-    const label = svg("text", { x, y: y + 49, transform: `rotate(${wobble(2).toFixed(2)} ${x} ${y + 45})` },
-      document.getElementById("labels"));
+    const label = svg("text", { x, y: y + 49 }, document.getElementById("labels"));
     label.textContent = params.get(id).name.toUpperCase();
-  }
-
-  // A brush-drawn ring around the chosen voice: two offset ellipses filled
-  // with evenodd, so the line swells and thins like ink.
-  function ringPath(cx, cy, rx, ry) {
-    const ellipse = (rx, ry, dx, dy, rot) => {
-      const pts = [];
-      for (let i = 0; i <= 48; i++) {
-        const t = (i / 48) * Math.PI * 2.08 + rot;
-        pts.push([cx + dx + rx * Math.cos(t), cy + dy + ry * Math.sin(t)]);
-      }
-      return `M${pts.map(([x, y]) => `${x.toFixed(2)} ${y.toFixed(2)}`).join(" L")} Z`;
-    };
-    return `${ellipse(rx + 3.2, ry + 2.6, 1.2, 0.8, -0.3)} ${ellipse(rx, ry, -0.4, -0.3, -0.3)}`;
   }
 
   function printVoice() {
     const ink = document.getElementById("voice-ink");
-    const { x, saw, muff, baseline } = LAYOUT.voice;
-    const words = [["SAW", x + saw - 28], ["MUFF", x + muff - 28]];
-    for (const [word, cx] of words) {
-      const t = svg("text", { x: cx, y: baseline }, ink);
-      t.textContent = word;
-    }
-    const ring = document.getElementById("voice-ring");
-    ring.setAttribute("fill-rule", "evenodd");
-    watch("voice", (p) => {
-      const [, cx] = words[p.value >= 0.5 ? 1 : 0];
-      ring.setAttribute("d", ringPath(cx, baseline - 7, p.value >= 0.5 ? 38 : 31, 16));
-    });
+    const { y, saw, muff } = LAYOUT.voice;
+    svg("text", { x: saw, y: y + 5 }, ink).textContent = "SAW";
+    svg("text", { x: muff, y: y + 5 }, ink).textContent = "MUFF";
   }
 
   function printArt() {
     const ghost = document.getElementById("ghost");
-    const splatter = document.getElementById("splatter");
     watch("octave", (p) => {
       const n = p.value * OCTAVE_OFFSET;
       ghost.setAttribute("transform", `translate(${(-n).toFixed(2)} ${(n * 0.6).toFixed(2)})`);
-      ghost.setAttribute("opacity", p.value > 0 ? "0.7" : "0");
     });
-    watch("fuzz", (p) => splatter.setAttribute("opacity", (0.15 + 0.85 * p.value).toFixed(2)));
   }
 
   // ---------- knobs ----------
@@ -605,16 +646,10 @@
   // ---------- voice ----------
 
   function buildVoice() {
-    const group = document.getElementById("voice");
-    place(group, LAYOUT.voice);
-    ["Saw", "Muff"].forEach((name, i) => {
-      const button = document.createElement("button");
-      button.setAttribute("role", "radio");
-      button.setAttribute("aria-label", name);
-      button.addEventListener("click", () => gesture(["voice"], () => setParam("voice", i)));
-      watch("voice", (p) => button.setAttribute("aria-checked", String(Math.round(p.value) === i)));
-      group.append(button);
-    });
+    const toggle = document.getElementById("voice");
+    place(toggle, LAYOUT.voice);
+    watch("voice", (p) => toggle.setAttribute("aria-checked", String(p.value >= 0.5)));
+    toggle.addEventListener("click", () => gesture(["voice"], () => setParam("voice", params.get("voice").value >= 0.5 ? 0 : 1)));
   }
 
   // ---------- stomp ----------
@@ -628,7 +663,6 @@
       const on = p.value >= 0.5;
       led.classList.toggle("on", on);
       button.setAttribute("aria-pressed", String(on));
-      document.getElementById("pedal").classList.toggle("bypassed", !on);
     });
     button.addEventListener("click", () => gesture(["stomp"], () => setParam("stomp", params.get("stomp").value >= 0.5 ? 0 : 1)));
   }
