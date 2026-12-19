@@ -1,0 +1,22 @@
+_src_path: /Users/marino/code/project-kit
+app_id: com.iamdanielmarino.hatchet
+author: Daniel Marino
+description: 'Hardcore fuzz built to hit an amp, from buzzsaw to splat: a VST3 and
+    CLAP plugin'
+design_doc: true
+display_name: Hatchet
+goldens: true
+name: hatchet
+oss_community: false
+owner: starzonmyarmz
+public: true
+screenshot: true
+ships:
+- github-release
+- homebrew-cask
+sponsors: true
+stack: vst-plugin
+starter: true
+voice_doc: false
+vst3_class_id: HatchetDanielMar
+year: 2026
