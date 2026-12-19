@@ -5,17 +5,16 @@ Hardcore fuzz built to hit an amp, from buzzsaw to splat: a VST3 and CLAP plugin
 <img src="docs/hatchet.png" width="633" alt="Hatchet, a cream pedal screen-printed in rough black ink: a jittery HATCHET wordmark cut into a huge inked hatchet with a red edge that runs off the top, right and bottom, a slide switch between SAW and MUFF, a preset window between two chrome buttons, Bite, Octave, Fuzz, Tone, Level and Blend knobs, a red LED and a chrome footswitch">
 
 A VST3 and CLAP plugin for macOS and Windows: a fuzz to put in front of
-an amp sim, cranked like a JCM800, for the tight, nasty hardcore tones of
-Kurt Ballou (Converge) and Josh Scogin ('68, The Chariot). Saw is a
-buzzsaw, Muff is a wall, and Octave splatters either one.
+a cranked amp sim, like a Marshall JCM800, for tight, nasty hardcore
+tones. Saw is a buzzsaw, Muff is a wall, and Octave splatters either
+one.
 
 ## How it works
 
 1. Cuts the lows and pushes the mids, so the fuzz and the amp after it
-   stay tight instead of flubbing out. Ballou starves the low end going
-   into his drive pedals; this does the same.
+   stay tight instead of flubbing out.
 2. Optionally folds each wave in half for an octave up, the splatty,
-   ring-mod sound of an octave pedal into a Big Muff.
+   ring-mod sound of an octave pedal into an Electro-Harmonix Big Muff.
 3. Clips hard: Saw hard-clips and adds big humps at 110 Hz and 1.6 kHz
    for the buzzsaw; Muff runs two softer stages with a scooped middle.
 4. Rolls off the top, gates the hiss between notes (listening to your
